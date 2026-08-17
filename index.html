@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Teyoo ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #030307;
+            --card-bg: rgba(18, 18, 28, 0.75);
+            --neon-pink: #ff2a85;
+            --neon-blue: #00f0ff;
+            --text-main: #f4f4f9;
+            --text-muted: #9494b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            transition: background-color 1.5s ease;
+        }
+
+        #starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* Intro Overlay Gate */
+        #introOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(3, 3, 7, 0.95);
+            backdrop-filter: blur(15px);
+            z-index: 3000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: opacity 0.8s ease;
+        }
+
+        .intro-box {
+            background: var(--card-bg);
+            border: 1px solid var(--neon-blue);
+            padding: 50px 40px;
+            border-radius: 24px;
+            max-width: 550px;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(0, 240, 255, 0.25);
+        }
+
+        .intro-box h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            color: var(--neon-blue);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .intro-box p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .intro-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .intro-btn {
+            background: transparent;
+            border: 1px solid var(--neon-pink);
+            color: var(--text-main);
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: 'Outfit', sans-serif;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(255, 42, 133, 0.2);
+        }
+
+        .intro-btn:hover {
+            background: var(--neon-pink);
+            color: var(--bg-color);
+            box-shadow: 0 0 25px var(--neon-pink);
+        }
+
+        .intro-btn.secondary {
+            border-color: var(--text-muted);
+            color: var(--text-muted);
+            box-shadow: none;
+        }
+
+        .intro-btn.secondary:hover {
+            border-color: var(--text-main);
+            color: var(--text-main);
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .music-control {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            z-index: 1000;
+            background: rgba(15, 15, 25, 0.85);
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 12px 22px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .music-control:hover {
+            background: var(--neon-blue);
+            color: var(--bg-color);
+            box-shadow: 0 0 30px var(--neon-blue);
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 100px 20px;
+            position: relative;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3.5rem, 8vw, 7rem);
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--text-main), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 50px rgba(0, 240, 255, 0.25);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            animation: bounce 2s infinite;
+            color: var(--neon-pink);
+            font-size: 1.8rem;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-12px); }
+            60% { transform: translateY(-6px); }
+        }
+
+        /* Story Stream Section */
+        .story-stream {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 120px;
+            padding: 40px 20px;
+        }
+
+        .story-block {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            justify-content: space-between;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .story-block.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .story-block:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .polaroid {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 18px 18px 28px 18px;
+            border-radius: 16px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+            width: 42%;
+            flex-shrink: 0;
+            transition: transform 0.4s ease, border-color 0.4s ease;
+        }
+
+        .polaroid:hover {
+            transform: scale(1.03) rotate(0deg) !important;
+            border-color: var(--neon-pink);
+            box-shadow: 0 20px 50px rgba(255, 42, 133, 0.25);
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            border-radius: 10px;
+            filter: grayscale(10%);
+            transition: filter 0.3s ease;
+        }
+
+        .polaroid:hover img {
+            filter: grayscale(0%);
+        }
+
+        .story-text {
+            width: 50%;
+        }
+
+        .story-text h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: var(--neon-blue);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .story-text p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* Secret Stars */
+        .secret-star {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: var(--neon-pink);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 15px var(--neon-pink);
+            animation: pulse 2s infinite;
+            z-index: 10;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.4); opacity: 1; box-shadow: 0 0 25px var(--neon-pink); }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(3, 3, 7, 0.85);
+            backdrop-filter: blur(10px);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--neon-blue);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 480px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.2);
+        }
+
+        .modal-content h3 {
+            color: var(--neon-blue);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .modal-content p {
+            color: var(--text-main);
+            line-height: 1.7;
+            font-size: 1.15rem;
+        }
+
+        .close-modal {
+            margin-top: 25px;
+            background: transparent;
+            border: 1px solid var(--text-muted);
+            color: var(--text-main);
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .close-modal:hover {
+            border-color: var(--neon-pink);
+            color: var(--neon-pink);
+        }
+
+        /* Finale & Countdown */
+        .finale {
+            text-align: center;
+            padding: 140px 20px;
+        }
+
+        .finale h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.2rem, 5vw, 4.5rem);
+            font-style: italic;
+            color: var(--neon-pink);
+            text-shadow: 0 0 40px rgba(255, 42, 133, 0.35);
+            margin-bottom: 25px;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+
+        .finale p {
+            max-width: 650px;
+            margin: 0 auto 30px auto;
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            transition: color 1s ease;
+        }
+
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            margin-bottom: 40px;
+        }
+
+        .countdown-box {
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            padding: 20px 25px;
+            border-radius: 16px;
+            min-width: 110px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: border-color 1s ease;
+        }
+
+        .countdown-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            color: var(--neon-blue);
+            font-weight: 600;
+            transition: color 1s ease;
+        }
+
+        .countdown-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        /* Flight Map Card */
+        .flight-map-card {
+            background: rgba(10, 10, 18, 0.85);
+            border: 1px solid rgba(0, 240, 255, 0.25);
+            border-radius: 24px;
+            padding: 30px;
+            width: 100%;
+            max-width: 800px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+            margin-top: 10px;
+            text-align: left;
+            transition: border-color 1s ease, box-shadow 1s ease;
+        }
+
+        .flight-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .flight-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .flight-distance-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            color: var(--neon-blue);
+            font-weight: 600;
+            transition: color 1s ease;
+        }
+
+        .flight-status-message {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-style: italic;
+            letter-spacing: 0.5px;
+            transition: color 1s ease;
+        }
+
+        .map-viewport {
+            position: relative;
+            height: 160px;
+            background: linear-gradient(180deg, #090a16 0%, #040409 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.8);
+        }
+
+        .map-continent {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 30px;
+            filter: blur(2px);
+        }
+        .africa-bg { width: 140px; height: 110px; top: 30px; left: 80px; transform: rotate(-15deg); }
+        .europe-bg { width: 110px; height: 70px; top: 10px; left: 280px; }
+        .america-bg { width: 150px; height: 120px; top: 20px; left: 600px; transform: rotate(10deg); }
+
+        .map-grid-lines {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .map-svg-path {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            overflow: visible;
+        }
+
+        .waypoints-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+        }
+
+        .country-node {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .node-dot {
+            width: 7px; height: 7px;
+            background: var(--text-muted);
+            border-radius: 50%;
+            box-shadow: 0 0 5px rgba(255,255,255,0.2);
+            transition: all 0.5s ease;
+        }
+
+        .country-node.endpoint .node-dot {
+            width: 11px; height: 11px;
+            background: var(--text-main);
+            box-shadow: 0 0 10px var(--text-main);
+        }
+
+        .node-label {
+            position: absolute;
+            top: 14px;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            transition: color 0.5s ease;
+        }
+
+        .country-node.endpoint .node-label {
+            color: var(--neon-blue);
+            font-weight: 600;
+        }
+
+        .airplane-icon {
+            position: absolute;
+            font-size: 1.3rem;
+            z-index: 5;
+            transform: translate(-50%, -50%);
+            filter: drop-shadow(0 0 8px var(--neon-pink));
+            pointer-events: none;
+            transition: transform 0.1s linear;
+        }
+
+        .flight-stats-footer {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 15px;
+        }
+
+        .birthday-wish-card {
+            background: rgba(20, 15, 30, 0.9);
+            border: 1px solid var(--neon-pink);
+            border-radius: 24px;
+            padding: 40px;
+            width: 100%;
+            max-width: 800px;
+            margin-top: 40px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(255, 42, 133, 0.25);
+            backdrop-filter: blur(15px);
+        }
+
+        .birthday-wish-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: var(--neon-pink);
+            margin-bottom: 15px;
+        }
+
+        .birthday-wish-card p {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            line-height: 1.8;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .story-block, .story-block:nth-child(even) {
+                flex-direction: column;
+                gap: 30px;
+            }
+            .polaroid, .story-text {
+                width: 100%;
+            }
+            .map-viewport {
+                height: 130px;
+            }
+        }
+    </style>
+</head>
+<body id="pageBody">
+
+    <canvas id="starfield"></canvas>
+
+    <div id="introOverlay">
+        <div class="intro-box">
+            <h2>Happy Birthday, Teyoo.</h2>
+            <p id="introText">You've just stepped into a little universe built entirely to celebrate you, filled with memories, secret starlight, and moments that matter. Do you want to see more?</p>
+            <div class="intro-buttons" id="introButtons">
+                <button class="intro-btn" id="yesBtn">YES!</button>
+                <button class="intro-btn secondary" id="noBtn">NO!</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="13. Plain White T's - Hey There Delilah.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    <button class="music-control" id="musicToggle">♪ Play Music</button>
+
+    <section class="hero">
+        <h1>Happy Late Birthday, Teyoo.</h1>
+        <p>Scroll down into your universe ✨</p>
+        <div class="scroll-indicator">↓</div>
+    </section>
+
+    <!-- Story Stream -->
+    <div class="story-stream">
+        
+        <div class="story-block">
+            <div class="polaroid" style="transform: rotate(-2deg);">
+                <img src="photo_1_2026-04-18_10-08-40.jpg" alt="Teyoo">
+            </div>
+            <div class="story-text">
+                <h3>01. So Easy to Chat</h3>
+                <p>Teyoo, talking to you just flows naturally. No matter what, you make it feel so safe and comfortable to share anything without ever overthinking it.</p>
+            </div>
+        </div>
+
+        <div class="story-block">
+            <div class="polaroid" style="transform: rotate(2deg);">
+                <img src="photo_4_2026-04-18_10-08-40.jpg" alt="Teyoo">
+            </div>
+            <div class="story-text">
+                <h3>02. Unmatched Kindness</h3>
+                <p>You are genuinely the kindest person I have ever met in my life. The way you care about people and treat others with such warmth is something I've never seen in anyone else.</p>
+            </div>
+        </div>
+
+        <!-- Fixed #3: Using photo_teyolatjpg based on your folder screenshot -->
+        <div class="story-block">
+            <div class="polaroid" style="transform: rotate(-1.5deg);">
+                <img src="photo_teyolatjpg.jpg" alt="Teyoo">
+            </div>
+            <div class="story-text">
+                <h3>03. Pure-Hearted Soul</h3>
+                <p>You have the purest heart imaginable. Honestly, I genuinely don’t think there is a single drop of evil or malice in you—just pure goodness and warmth through and through.</p>
+            </div>
+        </div>
+
+        <div class="story-block">
+            <div class="polaroid" style="transform: rotate(2.5deg);">
+                <img src="photo_5_2026-04-18_10-08-40.jpg" alt="Teyoo">
+            </div>
+            <div class="story-text">
+                <h3>04. Breathtakingly Beautiful</h3>
+                <p>Words barely even cover it, but you are so, so, so breathtakingly beautiful. Every single detail about you carries this effortless, stunning grace that leaves me speechless.</p>
+            </div>
+        </div>
+
+        <div class="story-block">
+            <div class="polaroid" style="transform: rotate(-2deg);">
+                <img src="photo_6_2026-04-18_10-08-40.jpg" alt="Teyoo">
+            </div>
+            <div class="story-text">
+                <h3>05. Radiating Grace</h3>
+                <p>Every single moment captured shows a different side of your wonderful personality. You bring light into every frame you're in.</p>
+            </div>
+        </div>
+
+        <div class="story-block">
+            <div class="polaroid" style="transform: rotate(1.5deg);">
+                <img src="photo_2026-04-18_00-50-31.jpg" alt="Teyoo">
+            </div>
+            <div class="story-text">
+                <h3>06. The Most Amazing Person</h3>
+                <p>Most genuinely, you are the most amazing person I have ever crossed paths with in my entire life. Having someone like you in my world is a gift I never take for granted.</p>
+            </div>
+        </div>
+
+        <div class="story-block">
+            <div class="polaroid" style="transform: rotate(-2.5deg);">
+                <img src="photo_8_2026-04-18_10-08-40.jpg" alt="Teyoo">
+            </div>
+            <div class="story-text">
+                <h3>07. Effortless Style</h3>
+                <p>Whether you realize it or not, you always pull off the coolest aesthetics. You have such a unique eye and effortless presence that stands out completely on its own.</p>
+            </div>
+        </div>
+
+        <div class="story-block">
+            <div class="polaroid" style="transform: rotate(2deg);">
+                <img src="photo_10_2026-04-18_10-08-40.jpg" alt="Teyoo">
+            </div>
+            <div class="story-text">
+                <h3>08. Cherished Memories</h3>
+                <p>Looking back at these moments reminds me of how special our connection is. Every snapshot tells a story of genuine joy.</p>
+            </div>
+        </div>
+
+        <div class="story-block">
+            <div class="polaroid" style="transform: rotate(-1.5deg);">
+                <img src="photo_7_2026-04-18_10-08-40.jpg" alt="Teyoo">
+            </div>
+            <div class="story-text">
+                <h3>09. Timeless Smiles</h3>
+                <p>Your smile genuinely lights up rooms and turns ordinary days into something unforgettable.</p>
+            </div>
+        </div>
+
+        <!-- Fixed #10: Using photo_2026-08-13_23-05-58.jpg -->
+        <div class="story-block">
+            <div class="polaroid" style="transform: rotate(1.5deg);">
+                <img src="photo_2026-08-13_23-05-58.jpg" alt="Teyoo">
+            </div>
+            <div class="story-text">
+                <h3>10. Simply Irreplaceable</h3>
+                <p>At the end of the day, Teyoo, you're just one of a kind. Life is objectively better, brighter, and a lot more meaningful with you around.</p>
+            </div>
+        </div>
+
+        <div class="story-block">
+            <div class="polaroid" style="transform: rotate(-1.5deg);">
+                <img src="Screenshot_20260817-222635_Video Player.jpg" alt="A memory together">
+            </div>
+            <div class="story-text">
+                <h3>11. The Only Evidence We Have 😂</h3>
+                <p>Apparently, after all this time, <strong>this is the only picture we have together.</strong> 😭 So obviously it had to make the birthday website. At least now we have photographic evidence that we actually existed in the same place at some point. 😂🤍</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="secret-star" style="top: 25%; left: 5%;" onclick="openSecret('Secret Starlight #1', 'Hey Teyoo! If you clicked this, it means you are exploring closely. Hope this little page makes you smile today!')"></div>
+    <div class="secret-star" style="bottom: 20%; right: 5%;" onclick="openSecret('Secret Starlight #2', 'Another hidden secret! Wishing you the absolute best year ahead—you deserve all the happiness in the world.')"></div>
+
+    <section class="finale">
+        <h2 id="finaleTitle">MARIAMN I REALLY MISS YOU TEYOOO</h2>
+        <p id="finaleSubtitle">Since the day you moved away across the border, ughhh😭😭😭😭</p>
+        
+        <div class="countdown-container">
+            <div class="countdown-box" id="box1">
+                <div class="countdown-number" id="days">00</div>
+                <div class="countdown-label">Days</div>
+            </div>
+            <div class="countdown-box" id="box2">
+                <div class="countdown-number" id="hours">00</div>
+                <div class="countdown-label">Hours</div>
+            </div>
+            <div class="countdown-box" id="box3">
+                <div class="countdown-number" id="minutes">00</div>
+                <div class="countdown-label">Minutes</div>
+            </div>
+            <div class="countdown-box" id="box4">
+                <div class="countdown-number" id="seconds">00</div>
+                <div class="countdown-label">Seconds</div>
+            </div>
+        </div>
+
+        <div class="flight-map-card" id="flightCard">
+            <div class="flight-header">
+                <div class="flight-title">
+                    <span>✈️</span> Live Distance & Flight Tracker
+                </div>
+                <div class="flight-distance-text" id="distanceCounter">0 km</div>
+            </div>
+
+            <div class="flight-status-message" id="statusMessage">
+                Departing Addis Ababa... feeling close still.
+            </div>
+
+            <div class="map-viewport" id="mapViewport">
+                <div class="map-grid-lines"></div>
+                <div class="map-continent africa-bg"></div>
+                <div class="map-continent europe-bg"></div>
+                <div class="map-continent america-bg"></div>
+
+                <svg class="map-svg-path" viewBox="0 0 800 160" preserveAspectRatio="none">
+                    <path id="bgPath" d="M 80 120 Q 240 40, 400 90 T 720 70" fill="none" stroke="rgba(148, 148, 184, 0.15)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 4" />
+                    <path id="progressPath" d="M 80 120 Q 240 40, 400 90 T 720 70" fill="none" stroke="url(#lineGradient)" stroke-width="3" stroke-linecap="round" stroke-dasharray="1200" stroke-dashoffset="1200" />
+                    
+                    <defs>
+                        <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#00f0ff" />
+                            <stop offset="50%" stop-color="#7a70ff" />
+                            <stop offset="100%" stop-color="#ff2a85" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+
+                <div class="waypoints-container">
+                    <div class="country-node endpoint" style="left: 10%; top: 75%;">
+                        <div class="node-dot"></div>
+                        <div class="node-label">Addis Ababa</div>
+                    </div>
+                    <div class="country-node" style="left: 30%; top: 45%;">
+                        <div class="node-dot"></div>
+                        <div class="node-label">Sudan / Egypt</div>
+                    </div>
+                    <div class="country-node" style="left: 50%; top: 56%;">
+                        <div class="node-dot"></div>
+                        <div class="node-label">Mediterranean</div>
+                    </div>
+                    <div class="country-node" style="left: 70%; top: 48%;">
+                        <div class="node-dot"></div>
+                        <div class="node-label">Atlantic Ocean</div>
+                    </div>
+                    <div class="country-node endpoint" style="left: 90%; top: 44%;">
+                        <div class="node-dot"></div>
+                        <div class="node-label">Virginia, USA</div>
+                    </div>
+                </div>
+
+                <div class="airplane-icon" id="planeIcon">✈️</div>
+            </div>
+
+            <div class="flight-stats-footer" style="display: flex; justify-content: space-between; align-items: center; width: 100%; flex-wrap: wrap; gap: 10px;">
+                <span>Route: HAAB (Addis Ababa) → International Flight Path → KIAD (Virginia)</span>
+                <span style="color: var(--neon-blue); font-style: italic;">I hope we were very close before you left</span>
+            </div>
+        </div>
+
+        <div class="birthday-wish-card">
+            <h3>✨ Happy Birthday, Teyoo! ✨</h3>
+            <p style="margin-bottom: 22px;">I’m sorry I didn’t say it sooner. I just couldn’t bring myself to send a simple “HBD” to someone as special as you. You deserve more than just a few words in a message, so I spent days putting this together for you. I hope it was worth the wait. ❤️</p>
+            <p>May this special day bring you as much joy, warmth, and brightness as you effortlessly bring into the lives of everyone around you. I hope you have an absolutely incredible year ahead, filled with beautiful moments, genuine happiness, unforgettable memories, and everything good you deserve. 🤍</p>
+        </div>
+    </section>
+
+    <div class="modal" id="secretModal">
+        <div class="modal-content">
+            <h3 id="modalTitle"></h3>
+            <p id="modalText"></p>
+            <button class="close-modal" onclick="closeSecret()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        window.history.scrollRestoration = 'manual';
+        window.scrollTo(0, 0);
+
+        const canvas = document.getElementById('starfield');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const stars = Array.from({ length: 200 }, () => ({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            radius: Math.random() * 1.5,
+            alpha: Math.random(),
+            speed: Math.random() * 0.02 + 0.005
+        }));
+
+        function animateStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#ffffff';
+            
+            stars.forEach(star => {
+                ctx.globalAlpha = star.alpha;
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                ctx.fill();
+
+                star.alpha += star.speed;
+                if (star.alpha > 1 || star.alpha < 0) {
+                    star.speed = -star.speed;
+                }
+            });
+
+            requestAnimationFrame(animateStars);
+        }
+        animateStars();
+
+        const observerOptions = { threshold: 0.15 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.story-block').forEach(block => {
+            observer.observe(block);
+        });
+
+
+        const lastSeenDate = new Date(2026, 2, 22, 21, 0, 0);
+
+        function updateCountdown() {
+            const now = new Date();
+            const diff = now - lastSeenDate;
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / 1000 / 60) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                document.getElementById('days').innerText = String(days).padStart(2, '0');
+                document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+                document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+            }
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        function openSecret(title, text) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalText').innerText = text;
+            document.getElementById('secretModal').style.display = 'flex';
+        }
+
+        function closeSecret() {
+            document.getElementById('secretModal').style.display = 'none';
+        }
+
+        const musicToggle = document.getElementById('musicToggle');
+        const bgMusic = document.getElementById('bgMusic');
+        let isPlaying = false;
+
+        bgMusic.currentTime = 7;
+
+        musicToggle.addEventListener('click', () => {
+            if (!isPlaying) {
+                bgMusic.play();
+                musicToggle.innerText = '♪ Pause Music';
+                isPlaying = true;
+            } else {
+                bgMusic.pause();
+                musicToggle.innerText = '♪ Play Music';
+                isPlaying = false;
+            }
+        });
+
+        document.getElementById('yesBtn').addEventListener('click', () => {
+            bgMusic.currentTime = 7;
+            bgMusic.play();
+            musicToggle.innerText = '♪ Pause Music';
+            isPlaying = true;
+
+            document.getElementById('introOverlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('introOverlay').style.display = 'none';
+            }, 800);
+        });
+
+        document.getElementById('noBtn').addEventListener('click', () => {
+            alert("Nice try! You can't escape this universe that easily 😉");
+        });
+        // Slow, smooth looping flight animation
+        const flightPath = document.getElementById('bgPath');
+        const progressPath = document.getElementById('progressPath');
+        const planeIcon = document.getElementById('planeIcon');
+        const distanceCounter = document.getElementById('distanceCounter');
+        const statusMessage = document.getElementById('statusMessage');
+
+        const totalDistance = 12900;
+        const flightDuration = 25000; // 25 seconds per journey
+        let flightStart = performance.now();
+
+        function updateFlight(now) {
+            let progress = (now - flightStart) / flightDuration;
+
+            if (progress >= 1) {
+                flightStart = now;
+                progress = 0;
+            }
+
+            // Gentle ease-in/ease-out movement, while still completing the route
+            const eased = progress < 0.5
+                ? 2 * progress * progress
+                : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+
+            const length = flightPath.getTotalLength();
+            const point = flightPath.getPointAtLength(length * eased);
+            const ahead = flightPath.getPointAtLength(Math.min(length, length * eased + 1));
+
+            const angle = Math.atan2(ahead.y - point.y, ahead.x - point.x) * 180 / Math.PI;
+
+            planeIcon.style.left = `${(point.x / 800) * 100}%`;
+            planeIcon.style.top = `${(point.y / 160) * 100}%`;
+            planeIcon.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`;
+
+            progressPath.style.strokeDasharray = length;
+            progressPath.style.strokeDashoffset = length * (1 - eased);
+
+            const distance = Math.round(totalDistance * eased);
+            distanceCounter.innerText = `${distance.toLocaleString()} km`;
+
+            if (eased < 0.16) {
+                statusMessage.innerText = "Departing Addis Ababa... the journey begins. ✈️";
+            } else if (eased < 0.34) {
+                statusMessage.innerText = "Crossing Sudan and Egypt... getting farther and farther. 🌍";
+            } else if (eased < 0.52) {
+                statusMessage.innerText = "Over the Mediterranean... still flying toward you. 💙";
+            } else if (eased < 0.72) {
+                statusMessage.innerText = "Across the Atlantic... distance doesn't make the memories smaller. ✨";
+            } else if (eased < 0.9) {
+                statusMessage.innerText = "Almost there... Virginia is getting closer. 🛫";
+            } else {
+                statusMessage.innerText = "Arriving in Virginia... and then, we fly again. 🤍";
+            }
+
+            requestAnimationFrame(updateFlight);
+        }
+
+        requestAnimationFrame(updateFlight);
+
+    </script>
+</body>
+</html>
